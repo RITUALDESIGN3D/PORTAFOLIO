@@ -1,4 +1,3 @@
-[Uploading README.md…]()
 # Ritual Design · Diego Cote
 
 Sitio web de portafolio y ventas de Ritual Design: diseño industrial, impresión 3D e ingeniería inversa.
