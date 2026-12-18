@@ -272,6 +272,8 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
 #calculadora .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
 #calculadora .lede{color:#ffe3d9}
 #calculadora .b-wt{background:#fff;color:var(--or);margin-top:28px}
+.feat{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.feat li{padding:8px 14px;border-radius:999px;background:rgba(10,13,15,.16);font:500 15px var(--disp);color:#fff}
 #calculadora .b-wt:hover{background:var(--k);color:#fff}
 .printer{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;margin-inline:auto;border-radius:28px;background:#c63a17;box-shadow:inset 0 0 0 10px #d9431d}
 #pcv{position:absolute;inset:0;width:100%;height:100%}
@@ -282,9 +284,16 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
 <section id="calculadora" class="band">
  <div class="in">
   <div>
-   <h2>¿Cuánto cuesta imprimir tu pieza?</h2>
-   <p class="lede">Usa nuestra calculadora de precios de impresión 3D: ingresa material, peso y tiempo de impresión y obtén un costo estimado al instante, antes de pedir tu cotización.</p>
-   <a class="btn b-wt mag" href="https://ritualdesign3d.github.io/CALCULADORA-DE-PRECIOS-IMPRESION-3D/" target="_blank" rel="noopener">Abrir la calculadora →</a>
+   <h2>Calculadora de precios para negocios de impresión 3D</h2>
+   <p class="lede">Una plataforma para profesionales y emprendedores que venden impresión 3D. Cotiza cada trabajo con su costo real y una ganancia clara, y lleva el control de tu negocio en un solo lugar.</p>
+   <ul class="feat">
+    <li>Material, tiempo de impresión, fallos y extras</li>
+    <li>Horas de diseño, ensamble y postproceso</li>
+    <li>Ganancia según canal de venta, envío e IVA</li>
+    <li>Inventario de filamentos que se descuenta solo</li>
+    <li>Historial de cotizaciones y clientes</li>
+   </ul>
+   <a class="btn b-wt mag" href="https://ritualdesign3d.github.io/CALCULADORA-DE-PRECIOS-IMPRESION-3D/" target="_blank" rel="noopener">Entrar a la plataforma →</a>
   </div>
   <div class="printer" aria-hidden="true"><canvas id="pcv"></canvas><div class="price">Capa <span id="lay">0</span><b id="pct">0%</b></div></div>
  </div>
