@@ -275,10 +275,20 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
 .feat{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .feat li{padding:8px 14px;border-radius:999px;background:rgba(10,13,15,.16);font:500 15px var(--disp);color:#fff}
 #calculadora .b-wt:hover{background:var(--k);color:#fff}
-.printer{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;margin-inline:auto;border-radius:28px;background:#c63a17;box-shadow:inset 0 0 0 10px #d9431d}
+.printer{position:relative;aspect-ratio:4/5;max-width:440px;width:100%;margin-inline:auto;border-radius:28px;background:#c63a17;box-shadow:inset 0 0 0 10px #d9431d}
 #pcv{position:absolute;inset:0;width:100%;height:100%}
 .price{position:absolute;left:20px;top:20px;padding:10px 14px;border-radius:14px;background:rgba(10,13,15,.85);font:600 15px/1.4 var(--disp)}
 .price b{display:block;font-size:26px;color:var(--sa)}
+.cost{position:absolute;left:16px;right:16px;bottom:16px;padding:12px 14px;border-radius:16px;background:rgba(10,13,15,.88);font:500 13px/1.3 var(--disp);color:#dcd6c8}
+.ct{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.ct span{font-size:14px;color:#fff}
+.ct b{font:700 24px var(--disp);color:var(--sa);font-variant-numeric:tabular-nums}
+.crows{display:grid;gap:5px}
+.cr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.6em;gap:8px;align-items:center}
+.cr i{height:6px;border-radius:6px;background:rgba(246,244,241,.12);overflow:hidden}
+.cr i em{display:block;height:100%;border-radius:6px;background:var(--or)}
+.cr b{text-align:right;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.cost small{display:block;margin-top:8px;font-size:12px;color:#a9a294}
 @media(max-width:860px){#calculadora .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="calculadora" class="band">
@@ -295,7 +305,7 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
    </ul>
    <a class="btn b-wt mag" href="https://ritualdesign3d.github.io/CALCULADORA-DE-PRECIOS-IMPRESION-3D/" target="_blank" rel="noopener">Entrar a la plataforma →</a>
   </div>
-  <div class="printer" aria-hidden="true"><canvas id="pcv"></canvas><div class="price">Capa <span id="lay">0</span><b id="pct">0%</b></div></div>
+  <div class="printer" aria-hidden="true"><canvas id="pcv"></canvas><div class="price">Capa <span id="lay">0</span><b id="pct">0%</b></div><div class="cost"><div class="ct"><span>Costo del trabajo</span><b id="ctot">US$ 0,00</b></div><div class="crows" id="crows"></div><small>Ejemplo: 120 g de PETG-GF, 6 h de impresión</small></div></div>
  </div>
 </section>
 
@@ -620,9 +630,9 @@ function initG(){if(gReady||!window.THREE)return;gReady=true;const T=THREE,cv=$(
   const p=new Float32Array(nv*3);let ymin=9;for(let k=0;k<p.length;k++){p[k]=q[k]/32767*1.15;if(k%3===1&&p[k]<ymin)ymin=p[k]}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));const nf=new Float32Array(nv*3);for(let k=0;k<nf.length;k++)nf[k]=n[k]/127;g.setAttribute('normal',new T.BufferAttribute(nf,3));g.setIndex(new T.BufferAttribute(ix,1));g.translate(0,-ymin,0);g.computeBoundingBox();return g}));
  const size=()=>{const r=st.getBoundingClientRect();rd.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(st);size();
- const show=i=>{want=i;$('gload').style.opacity=1;load(projects[i].f).then(g=>{if(want!==i)return;$('gload').style.opacity=0;
+ const show=i=>{want=i;$('gload').textContent='Cargando modelo 3D…';$('gload').style.opacity=1;load(projects[i].f).then(g=>{if(want!==i)return;$('gload').style.opacity=0;
    const m=new T.Mesh(g,mat);m.castShadow=true;const bb=g.boundingBox;ctl.target.set(0,bb.max.y/2,0);g.computeBoundingSphere();const rr=g.boundingSphere.radius,dd=rr/Math.sin(T.MathUtils.degToRad(cam.fov/2))*(cam.aspect<1?1.3:1.12),dir=cam.position.clone().sub(ctl.target).normalize();cam.position.copy(ctl.target).addScaledVector(dir,dd);ctl.minDistance=dd*.5;ctl.maxDistance=dd*2;
-   const old=cur;cur=m;m.position.x=old?3.2:0;hold.add(m);anim={old,t:0}}).catch(()=>{$('gload').textContent='No se pudo cargar el modelo'})};
+   const old=cur;cur=m;m.position.x=old?3.2:0;hold.add(m);anim={old,t:0}}).catch(()=>{delete cache[projects[i].f];if(want===i)$('gload').textContent='No se pudo cargar el modelo. Revisa que la carpeta models esté junto a index.html.'})};
  mat.color.set(PCOL[gcol][1]).convertSRGBToLinear();g3={show,color:c=>mat.color.set(c).convertSRGBToLinear()};show(gi);
  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(st);
  const ease=t=>1-Math.pow(1-t,3);
@@ -734,12 +744,16 @@ let picked=false;document.querySelector('.modes').addEventListener('click',()=>p
 if(!RM)setInterval(()=>{if(!picked&&document.visibilityState==='visible')document.querySelectorAll('.modes button')[(mode+1)%3].click(),picked=false},4200);
 
 /* ---------- printer animation ---------- */
+const CR=[['Material',3.0],['Fallos 5 %',.15],['Diseño y postproceso',4.0],['Ganancia 40 %',2.86],['IVA 15 %',1.50]];
+const fmt=v=>'US$ '+v.toFixed(2).replace('.',',');
+$('crows').innerHTML=CR.map((r,i)=>`<div class="cr"><span>${r[0]}</span><i><em id="cb${i}" style="width:0"></em></i><b id="cv${i}">${fmt(0)}</b></div>`).join('');
+const costUpd=p=>{let tot=0;CR.forEach((r,i)=>{const v=r[1]*p;tot+=v;$('cb'+i).style.width=(v/4.0*100)+'%';$('cv'+i).textContent=fmt(v)});$('ctot').textContent=fmt(tot)};
 const pc=$('pcv'),px=pc.getContext('2d');let pw=0,ph=0,layer=0;
 const psz=()=>{const r=pc.getBoundingClientRect();pw=r.width;ph=r.height;pc.width=pw*DPR;pc.height=ph*DPR};
 const prs=new ResizeObserver(psz);prs.observe(pc);
 let t0=0;
 const pdraw=ts=>{const t=RM?60:((ts-t0)/60)%90;px.setTransform(DPR,0,0,DPR,0,0);px.clearRect(0,0,pw,ph);
- const bx=pw*.2,bw=pw*.6,by=ph*.82,lh=ph*.0055,nl=Math.floor(t);
+ const cEl=pc.parentNode.querySelector('.cost'),by=Math.min(ph*.46,(cEl?cEl.offsetTop:ph)-28),bx=pw*.2,bw=pw*.6,lh=by*.0062,nl=Math.floor(t);
  // bed
  px.fillStyle='#0A0D0F';px.fillRect(pw*.12,by,pw*.76,ph*.04);
  // layers forming a vase profile
@@ -749,7 +763,7 @@ const pdraw=ts=>{const t=RM?60:((ts-t0)/60)%90;px.setTransform(DPR,0,0,DPR,0,0);
  px.fillStyle='#0A0D0F';px.fillRect(pw*.08,ly-ph*.12,pw*.84,ph*.025);
  px.fillRect(nxp-18,ly-ph*.11,36,ph*.07);px.beginPath();px.moveTo(nxp-8,ly-ph*.04);px.lineTo(nxp+8,ly-ph*.04);px.lineTo(nxp,ly-2);px.fill();
  px.fillStyle='#9CB36A';px.beginPath();px.arc(nxp,ly-ph*.075,4,0,7);px.fill();
- $('lay').textContent=nl;$('pct').textContent=Math.round(nl/90*100)+'%';
+ $('lay').textContent=nl;$('pct').textContent=Math.round(nl/90*100)+'%';costUpd(nl/90);
  if(!RM)requestAnimationFrame(pdraw)};
 requestAnimationFrame(ts=>{t0=ts;pdraw(ts)});
 }
