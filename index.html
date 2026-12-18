@@ -98,9 +98,9 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
    <div class="ring"></div>
    <canvas id="cv"></canvas>
    <div class="hint">Arrastra para girar</div>
-   <div class="readout" id="ro"><b>Concepto</b><br>volumen en nube de puntos</div>
+   <div class="readout" id="ro"><b>Escaneo 3D</b><br>nube de puntos</div>
    <div class="modes" role="group" aria-label="Modo de vista">
-    <button id="m0" class="on" data-m="0">Concepto</button><button id="m1" data-m="1">CAD</button><button id="m2" data-m="2">Pieza</button>
+    <button id="m0" class="on" data-m="0">Escaneo 3D</button><button id="m1" data-m="1">CAD</button><button id="m2" data-m="2">Pieza</button>
    </div>
   </div>
  </div>
@@ -714,7 +714,7 @@ const draw=()=>{
  if(mix[0]>.02){cx.fillStyle='#E2CC9C';for(const p of S){const q=R(p),n=R(p[3]),vis=n[0]*q[0]+n[1]*q[1]+n[2]*(q[2]+D)<0,s=Pj(q);cx.globalAlpha=mix[0]*(vis?.9:.14);cx.fillRect(s[0],s[1],1.7,1.7)}cx.globalAlpha=1}
  requestAnimationFrame(draw)};
 requestAnimationFrame(draw);
-const info=[['Concepto','volumen en nube de puntos'],['Modelo CAD','aristas y geometría paramétrica'],['Pieza final','múltiple de escape · PA612-CF15']];
+const info=[['Escaneo 3D','nube de puntos'],['Modelo CAD','aristas y geometría paramétrica'],['Pieza final','múltiple de escape · PA612-CF15']];
 document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>{mode=+b.dataset.m;document.querySelectorAll('.modes button').forEach(x=>x.classList.toggle('on',x===b));$('ro').innerHTML=`<b>${info[mode][0]}</b><br>${info[mode][1]}`}));
 const st=$('stage');
 st.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY};st.setPointerCapture(e.pointerId)});
