@@ -234,7 +234,7 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
 <section id="proceso" class="band">
  <div class="in">
   <h2>De la idea a la pieza en tu mano</h2>
-  <p class="lede">Un proceso documentado bajo los lineamientos de ISO 9001:2015, con prototipos reales en cada iteración.</p>
+  <p class="lede">Un proceso documentado de principio a fin, con prototipos reales en cada iteración.</p>
   <div class="track" id="track" role="tablist" aria-label="Etapas del proceso"></div>
   <div class="detail" id="detail" role="tabpanel" aria-live="polite"></div>
  </div>
@@ -261,7 +261,7 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
   <div>
    <h2>Capacidades y criterio técnico</h2>
    <p class="lede">Diseñador Industrial (Tecnólogo, Instituto Metropolitano de Diseño LaMetro, 2024) con práctica diaria en desarrollo de productos plásticos, prototipado e impresión 3D con materiales técnicos.</p>
-   <div class="big"><div>6<small>materiales técnicos de impresión</small></div><div>ISO<small>9001:2015 en diseño y desarrollo</small></div><div>ES/EN<small>Español nativo, inglés avanzado</small></div></div>
+   <div class="big"><div>6<small>materiales técnicos de impresión</small></div><div>ES/EN<small>Español nativo, inglés avanzado</small></div></div>
   </div>
   <div class="groups" id="groups"></div>
  </div>
@@ -562,7 +562,7 @@ const steps=[
  {t:'Diseño CAD',s:'Forma y función',d:'Bocetos, alternativas y modelado 3D paramétrico, con la orientación de impresión y los esfuerzos en mente desde el inicio.',o:[['Entregable','modelo 3D y renders'],['Revisión','alternativas y ajustes contigo']]},
  {t:'Prototipo',s:'Validar en la mano',d:'Imprimimos una primera versión para probar ajuste, ensamble y ergonomía. Corregimos y volvemos a imprimir hasta que la pieza funciona.',o:[['Entregable','prototipo funcional'],['Iteraciones','hasta validar el ajuste']]},
  {t:'Material',s:'El correcto para el uso',d:'Elegimos entre PLA, PETG, ASA, PET-CF, PETG-GF o PA612-CF15 según resistencia, temperatura y exposición al sol, y ajustamos parámetros de impresión.',o:[['Entregable','pieza en material final'],['Pruebas','ajuste, carga y uso real']]},
- {t:'Entrega',s:'Lista para usar',d:'Entregamos la pieza o la serie corta, junto con el archivo CAD y la documentación para volver a fabricarla cuando la necesites.',o:[['Entregable','piezas, CAD y planos'],['Calidad','soporte ISO 9001:2015']]}];
+ {t:'Entrega',s:'Lista para usar',d:'Entregamos la pieza o la serie corta, junto con el archivo CAD y la documentación para volver a fabricarla cuando la necesites.',o:[['Entregable','piezas, CAD y planos'],['Respaldo','archivos para refabricar']]}];
 let cur=0;
 const T=$('track');
 T.innerHTML=steps.map((s,i)=>`<button class="st${i?'':' on'}" role="tab" id="st${i}" aria-selected="${!i}">${s.t}<small>${s.s}</small></button>`).join('');
@@ -622,7 +622,7 @@ function initG(){if(gReady||!window.THREE)return;gReady=true;const T=THREE,cv=$(
   ctl.update();rd.render(sc,cam)};loop()}
 /* ---------- experience ---------- */
 const exp=[
- {w:'2023 – actualidad',h:'Plastiflan Cía. Ltda.',r:'Coordinador de Diseño Industrial',p:'Desarrollo de productos plásticos en CAD, aplicación de DFM/DFA, documentación técnica bajo ISO 9001:2015 y validación de diseños con prototipos impresos en 3D. Ingresó como pasante (2022 – 2023).',l:'Quito, Ecuador'},
+ {w:'2023 – actualidad',h:'Plastiflan Cía. Ltda.',r:'Coordinador de Diseño Industrial',p:'Desarrollo de productos plásticos en CAD, aplicación de DFM/DFA, documentación técnica y validación de diseños con prototipos impresos en 3D. Ingresó como pasante (2022 – 2023).',l:'Quito, Ecuador'},
  {w:'Dic 2025 – mar 2026',h:'Proyecto TARS',r:'Desarrollador de producto',p:'Tiny Automatic Recycling System: desarrollo de producto para un equipo compacto de reciclaje, con un equipo internacional.',l:'Weil am Rhein, Alemania · remoto'},
  {w:'Sept 2026',h:'Tenro 3D',r:'Consultoría externa',p:'Ingeniería inversa aplicada al desarrollo de productos.',l:'Quito, Ecuador'}];
 $('rail').innerHTML=exp.map(e=>`<article class="card"><span class="when">${e.w}</span><h3>${e.h}</h3><span class="role">${e.r}</span><p>${e.p}</p><span class="where">${e.l}</span></article>`).join('')+
@@ -632,7 +632,7 @@ $('prev').onclick=()=>R.scrollBy({left:-step(),behavior:'smooth'});$('next').onc
 R.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
 
 /* ---------- tools ---------- */
-const groups=[['Diseño',['Modelado 3D paramétrico','Diseño mecánico','DFM · DFA','Planos técnicos','Renders fotorrealistas']],['Ingeniería inversa',['Medición de piezas','Reconstrucción en CAD','Mejora de piezas existentes']],['Impresión 3D y validación',['Materiales con fibra de carbono y vidrio','Series cortas','Pruebas de ajuste','Pruebas de uso real']],['Calidad y documentación',['Control de diseño ISO 9001:2015','Documentación técnica','Archivos para refabricar']]];
+const groups=[['Diseño',['Modelado 3D paramétrico','Diseño mecánico','DFM · DFA','Planos técnicos','Renders fotorrealistas']],['Ingeniería inversa',['Medición de piezas','Reconstrucción en CAD','Mejora de piezas existentes']],['Impresión 3D y validación',['Materiales con fibra de carbono y vidrio','Series cortas','Pruebas de ajuste','Pruebas de uso real']],['Calidad y documentación',['Control de cambios de diseño','Documentación técnica','Archivos para refabricar']]];
 $('groups').innerHTML=groups.map((g,i)=>`<div class="grp"><h3>${g[0]}</h3><div class="chips">${g[1].map((c,j)=>`<span class="chip${!i&&!j?' star':''}">${c}</span>`).join('')}</div></div>`).join('');
 
 /* ---------- contact ---------- */
