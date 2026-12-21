@@ -56,7 +56,7 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
 <nav>
  <a class="logo" href="#inicio" aria-label="Diego Cote, Ritual Design, inicio"><svg aria-hidden="true"><use href="#lg-lock"/></svg><span class="nm">Diego Cote</span></a>
  <div class="links">
-  <a href="#portafolio" class="tab">Portafolio y experiencia</a><a href="#servicios">Servicios</a><a href="#ingenieria">Ingeniería inversa</a><a href="#materiales">Materiales</a><a href="#proceso">Proceso</a><a href="#calculadora">Calculadora</a><a href="#contacto">Contacto</a>
+  <a href="#portafolio" class="tab">Portafolio y experiencia</a><a href="#servicios">Servicios</a><a href="#envases">Envases</a><a href="#ingenieria">Ingeniería inversa</a><a href="#materiales">Materiales</a><a href="#proceso">Proceso</a><a href="#calculadora">Calculadora</a><a href="#contacto">Contacto</a>
  </div>
  <a class="btn b-or mag" href="#contacto" style="gap:0">Cotizar<span class="lg">&nbsp;proyecto</span></a>
 </nav>
@@ -135,13 +135,58 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
 .pn p{margin:0;max-width:52ch}
 .pn svg.ic{position:absolute;top:24px;right:24px;width:88px;height:88px;opacity:.9}
 .p1{background:var(--ol);color:var(--ch)}.p2{background:var(--or);color:#fff}.p3{background:var(--sa);color:var(--k)}.p4{background:var(--k2);color:var(--ch);box-shadow:inset 0 0 0 1px rgba(246,244,241,.1)}
+.p5{background:var(--ch);color:var(--k)}
+.p5 li{background:rgba(10,13,15,.08)}
 .p3 li{background:rgba(10,13,15,.08)}
 @media(max-width:860px){.pn svg.ic{width:52px;height:52px;top:20px;right:20px}.pn h3{padding-right:56px}.panels{flex-direction:column;height:auto}.pn{min-height:150px}.pn.on{min-height:360px}}
 </style>
 <section id="servicios" class="band">
  <div class="in">
-  <div class="head"><h2>Qué hacemos</h2><p class="lede" style="margin:0">Cuatro servicios que se encadenan: diseñamos la pieza, la imprimimos en el material correcto y la probamos hasta que funciona.</p></div>
+  <div class="head"><h2>Qué hacemos</h2><p class="lede" style="margin:0">Diseñamos la pieza, la imprimimos en el material correcto y la probamos hasta que funciona; y desarrollamos envases plásticos listos para producción.</p></div>
   <div class="panels" id="panels"></div>
+ </div>
+</section>
+
+<style>
+#envases{background:radial-gradient(80% 70% at 75% 40%,#1b2416 0%,var(--k2) 65%)}
+#envases .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center}
+#envases .eb{display:inline-flex;font:600 14px var(--disp);color:var(--ol2);margin-bottom:14px}
+#envases ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:10px}
+#envases li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;font-size:16px}
+#envases li::before{content:"";width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--or)}
+#envases li b{font-weight:600}
+.mats4{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mats4 span{padding:6px 12px;border-radius:999px;background:rgba(246,244,241,.08);font:600 14px var(--disp);color:var(--sa)}
+.estage{position:relative;aspect-ratio:1/1;max-height:680px;width:100%;touch-action:pan-y;cursor:grab}
+.estage:active{cursor:grabbing}
+#ecv{width:100%;height:100%;display:block}
+.dim{position:absolute;transform:translate(-50%,-50%);font:600 14px var(--disp);color:var(--or);background:rgba(10,13,15,.75);padding:3px 8px;border-radius:8px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+@media(max-width:860px){#envases .in{grid-template-columns:minmax(0,1fr)}.estage{max-width:560px;margin:0 auto}}
+</style>
+<section id="envases" class="band">
+ <div class="in">
+  <div>
+   <span class="eb">Envases plásticos y moldes de soplado</span>
+   <h2>Del plano del envase al molde de soplado</h2>
+   <p class="lede">Diseñamos envases y tapas plásticas listos para producción, y desarrollamos el molde de soplado que los fabrica, con documentación técnica completa y siguiendo estándares y normativas internacionales.</p>
+   <ul>
+    <li><span><b>Envases y tapas</b> con capacidad, cuello y peso definidos para el proceso.</span></li>
+    <li><span><b>Moldes de soplado</b> diseñados en conjunto con el envase.</span></li>
+    <li><span><b>Planos mecánicos y documentación técnica</b> para cliente y planta.</span></li>
+   </ul>
+   <div class="mats4"><span>HDPE</span><span>PP</span><span>LDPE</span><span>PET</span></div>
+   <p style="margin:30px 0 0"><a class="btn b-or mag" href="#contacto" id="equote">Cotizar un envase →</a></p>
+  </div>
+  <div class="stage estage" id="est" aria-label="Envase en 3D con cotas. Arrastra para girarlo y elige cómo verlo.">
+   <div class="ring"></div>
+   <canvas id="ecv"></canvas>
+   <span class="dim" id="dH">263 mm</span><span class="dim" id="dW">178 mm</span><span class="dim" id="dN">Ø 44 mm</span>
+   <div class="hint">Arrastra para girar</div>
+   <div class="readout" id="ero"><b>Concepto</b><br>nube de puntos</div>
+   <div class="modes" role="group" aria-label="Modo de vista del envase">
+    <button id="em0" class="on" data-m="0">Concepto</button><button id="em1" data-m="1">Plano</button><button id="em2" data-m="2">Envase</button>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -365,6 +410,7 @@ textarea{min-height:120px;resize:vertical}
      <label><input type="radio" name="sv" id="sv2" value="Ingeniería inversa"><span>Ingeniería inversa</span></label>
      <label><input type="radio" name="sv" id="sv3" value="Repuestos y accesorios"><span>Repuestos y accesorios</span></label>
      <label><input type="radio" name="sv" id="sv4" value="Prototipado e impresión 3D"><span>Impresión 3D</span></label>
+     <label><input type="radio" name="sv" id="sv5" value="Envases, tapas y moldes de soplado"><span>Envases y tapas</span></label>
     </div>
    </div>
    <label for="fq">Cantidad estimada<select id="fq" name="fq"><option>Prototipo único</option><option>10 a 100 piezas</option><option>100 a 1.000 piezas</option><option>Producción en serie (+1.000)</option></select></label>
@@ -502,7 +548,7 @@ const $=i=>document.getElementById(i);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- marquee ---------- */
-const tools=['Impresión 3D','PA612-CF15','PET-CF','PETG-GF','ASA','Repuestos a medida','Ingeniería inversa','Series cortas','Prototipos funcionales','Accesorios para ciclismo'];
+const tools=['Impresión 3D','PA612-CF15','PET-CF','PETG-GF','ASA','Repuestos a medida','Envases y tapas','Moldes de soplado','Ingeniería inversa','Series cortas','Prototipos funcionales','Accesorios para ciclismo'];
 $('mq1').innerHTML=$('mq2').innerHTML=tools.map(t=>`<span>${t}</span>`).join('');
 
 /* ---------- services ---------- */
@@ -511,11 +557,13 @@ const ic={
  r:'<svg class="ic" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2"><rect x="18" y="18" width="52" height="52" rx="8" stroke-dasharray="3 5"/><path d="M8 44h72M44 8v72"/><circle cx="44" cy="44" r="14"/></svg>',
  m:'<svg class="ic" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2"><path d="M58 12a16 16 0 0 0-14 22L14 64a7 7 0 0 0 10 10l30-30a16 16 0 0 0 22-14l-10 6-8-4-2-9z"/></svg>',
  p:'<svg class="ic" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2"><path d="M30 12h28v12l-14 12-14-12z"/><path d="M20 76h48M24 68h40M28 60h32M32 52h24"/></svg>'};
+ic.b='<svg class="ic" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2"><path d="M36 8h16v8H36zM38 16v8c-8 4-12 10-12 18v32a6 6 0 0 0 6 6h24a6 6 0 0 0 6-6V42c0-8-4-14-12-18v-8"/><path d="M26 50h36M26 62h36"/></svg>';
 const svcs=[
  {c:'p1',i:ic.d,k:'Servicio principal',t:'Diseño industrial y de producto',p:'Concepto, forma y función resueltos en CAD paramétrico, con planos técnicos y renders fotorrealistas para presentar o vender. Diseñamos pensando en cómo se va a imprimir y usar.',l:['Productos nuevos','Diseño mecánico','DFM · DFA','Planos técnicos','Renders fotorrealistas']},
  {c:'p2',i:ic.p,k:'Servicio principal',t:'Impresión 3D con materiales técnicos',p:'Fabricamos piezas funcionales en materiales técnicos: con fibra de carbono o de vidrio, resistentes al sol, al calor y al impacto. Desde una pieza única hasta series cortas.',l:['Prototipos funcionales','Series cortas','PA612-CF15','PET-CF','ASA']},
  {c:'p3',i:ic.r,k:'Ingeniería inversa',t:'De la pieza física al CAD',p:'Medimos piezas rotas, descontinuadas o sin planos y reconstruimos su geometría en un modelo editable, listo para mejorar, imprimir o fabricar por otros procesos.',l:['Medición de precisión','Modelado desde la pieza','Reconstrucción de superficies','Mejoras de diseño']},
- {c:'p4',i:ic.m,k:'A medida',t:'Repuestos y accesorios',p:'Soportes, adaptadores, carcasas y accesorios hechos a la medida: ciclismo, impresoras 3D, equipos industriales y hogar. Probados antes de entregarlos.',l:['Ciclismo','Impresoras 3D','Equipos industriales','Pruebas de ajuste']}];
+ {c:'p4',i:ic.m,k:'A medida',t:'Repuestos y accesorios',p:'Soportes, adaptadores, carcasas y accesorios hechos a la medida: ciclismo, impresoras 3D, equipos industriales y hogar. Probados antes de entregarlos.',l:['Ciclismo','Impresoras 3D','Equipos industriales','Pruebas de ajuste']},
+ {c:'p5',i:ic.b,k:'Envases',t:'Envases y tapas plásticas',p:'Diseño de envases y tapas en HDPE, PP, LDPE y PET, junto con el diseño de sus moldes de soplado. Entregamos documentación técnica completa y trabajamos siguiendo estándares y normativas internacionales de envases.',l:['HDPE · PP · LDPE · PET','Envases y tapas','Moldes de soplado','Documentación técnica','Normativas internacionales']}];
 const P=$('panels');
 P.innerHTML=svcs.map((s,n)=>`<div class="pn ${s.c}${n?'':' on'}" tabindex="0" role="button" aria-expanded="${!n}">${s.i}<span class="k">${s.k}</span><h3>${s.t}</h3><div class="body"><p>${s.p}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
 const pns=[...P.children];
@@ -727,6 +775,54 @@ if(!RM)setInterval(()=>{if(!picked&&document.visibilityState==='visible'){docume
   for(let i=0;i<3;i++)mix[i]+=((i===mode)-mix[i])*.08;
   if(solid){solidM.opacity=mix[2];solid.visible=mix[2]>.01;solidM.depthWrite=mix[2]>.6;solid.castShadow=mix[2]>.3;edgeM.opacity=mix[1];edges.visible=mix[1]>.01;ptM.opacity=mix[0]*.95;pts.visible=mix[0]>.01}
   rd.render(sc,cam)};loop()})();
+/* ---------- packaging viewer: octagonal gallon with live dimensions ---------- */
+(function envInit(){const est=$('est');if(!est)return;let em=0,eY=.5,eX=-.3,ev=.004,ed=null,started=false;
+ const einfo=[['Concepto','nube de puntos'],['Plano','aristas y cotas'],['Envase','HDPE soplado']];
+ const ebtn=[...est.querySelectorAll('.modes button')];
+ ebtn.forEach(b=>b.addEventListener('click',()=>{em=+b.dataset.m;ebtn.forEach(x=>x.classList.toggle('on',x===b));$('ero').innerHTML=`<b>${einfo[em][0]}</b><br>${einfo[em][1]}`}));
+ let epick=false;est.querySelector('.modes').addEventListener('click',()=>epick=true,true);
+ if(!RM)setInterval(()=>{if(!epick&&document.visibilityState==='visible'&&started){ebtn[(em+1)%3].click();epick=false}},4200);
+ est.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;ed={x:e.clientX,y:e.clientY};est.setPointerCapture(e.pointerId)});
+ est.addEventListener('pointermove',e=>{if(!ed)return;const dx=e.clientX-ed.x,dy=e.clientY-ed.y;eY+=dx*.01;eX=Math.max(-1,Math.min(.4,eX+dy*.006));ev=Math.max(-.03,Math.min(.03,dx*.0015))||.004;ed={x:e.clientX,y:e.clientY}});
+ const eend=()=>{ed=null;setTimeout(()=>ev=Math.sign(ev||1)*.004,900)};est.addEventListener('pointerup',eend);est.addEventListener('pointercancel',eend);
+ const dims=['dH','dW','dN'].map(i=>$(i));dims.forEach(d=>d.style.opacity=0);
+ const start=()=>{if(started||!window.THREE)return;started=true;const T=THREE,cv=$('ecv');
+  const rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rd.setPixelRatio(DPR);rd.outputEncoding=T.sRGBEncoding;rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=.9;rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;
+  const sc=new T.Scene();if(T.RoomEnvironment){const pm=new T.PMREMGenerator(rd);sc.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture}
+  sc.add(new T.HemisphereLight(0xf4f1e8,0x1a2414,.45));const key=new T.DirectionalLight(0xfff6e6,1.9);key.position.set(2.5,5,3.5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.5,far:14});key.shadow.radius=8;key.shadow.bias=-.0004;sc.add(key);
+  const rim=new T.DirectionalLight(0xe2cc9c,1);rim.position.set(-3,1.5,-3.5);sc.add(rim);
+  const gr=new T.Mesh(new T.PlaneGeometry(10,10),new T.ShadowMaterial({opacity:.45}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;sc.add(gr);
+  const cam=new T.PerspectiveCamera(30,1,.05,50);cam.position.set(0,.2,5.6);cam.lookAt(0,-.32,0);
+  const pivot=new T.Group();sc.add(pivot);
+  const sM=new T.MeshPhysicalMaterial({color:new T.Color('#ECE8DE').convertSRGBToLinear(),roughness:.38,metalness:0,clearcoat:.4,clearcoatRoughness:.3,envMapIntensity:.45,transparent:true});
+  const lM=new T.LineBasicMaterial({color:0xF04E23,transparent:true,opacity:0});
+  const pM=new T.PointsMaterial({color:new T.Color('#E2CC9C').convertSRGBToLinear(),size:.012,sizeAttenuation:true,transparent:true,depthWrite:false});
+  const dM=new T.LineBasicMaterial({color:0xF04E23,transparent:true,opacity:0,depthTest:false});
+  let solid=null,edges=null,pts=null,dimG=null,mix=[1,0,0],anchors=[];
+  const size=()=>{const r=est.getBoundingClientRect();if(!r.width)return;rd.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(est);size();
+  getModel(matchMedia('(max-width:700px)').matches?'envase':'envase').then(b=>{const g=parseModel(T,b,1);g.computeBoundingBox();let bb=g.boundingBox;const c=new T.Vector3();bb.getCenter(c);g.translate(-c.x,-c.y,-c.z);
+   const H=bb.max.y-bb.min.y,k=1.62/H;g.scale(k,k,k);g.computeBoundingBox();bb=g.boundingBox;gr.position.y=bb.min.y-.002;
+   solid=new T.Mesh(g,sM);solid.castShadow=true;pivot.add(solid);edges=new T.LineSegments(new T.EdgesGeometry(g,11),lM);pivot.add(edges);
+   const pa=g.attributes.position.array,ix=g.index.array,nt=ix.length/3,cum=new Float32Array(nt);let ta=0;for(let f=0;f<nt;f++){const A=ix[f*3]*3,B=ix[f*3+1]*3,C=ix[f*3+2]*3,ux=pa[B]-pa[A],uy=pa[B+1]-pa[A+1],uz=pa[B+2]-pa[A+2],vx=pa[C]-pa[A],vy=pa[C+1]-pa[A+1],vz=pa[C+2]-pa[A+2];ta+=Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx);cum[f]=ta}
+   const N=26000,pp=new Float32Array(N*3);for(let i=0;i<N;i++){const r=Math.random()*ta;let lo=0,hi=nt-1;while(lo<hi){const m=(lo+hi)>>1;if(cum[m]<r)lo=m+1;else hi=m}let u=Math.random(),w=Math.random();if(u+w>1){u=1-u;w=1-w}const A=ix[lo*3]*3,B=ix[lo*3+1]*3,C=ix[lo*3+2]*3;for(let d=0;d<3;d++)pp[i*3+d]=pa[A+d]+(pa[B+d]-pa[A+d])*u+(pa[C+d]-pa[A+d])*w+(Math.random()-.5)*.006}
+   const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));pts=new T.Points(pg,pM);pivot.add(pts);
+   // dimension lines fixed to the view: height (right), width (bottom), neck (top)
+   const y0=bb.min.y,y1=bb.max.y,hw=(bb.max.x-bb.min.x)/2,nr=hw*44/178,xr=hw+.28,yb=y0-.16,yt=y1+.14,t=.05,v=[];
+   const L=(a,b)=>v.push(...a,...b);
+   L([xr,y0,0],[xr,y1,0]);L([xr-t,y0,0],[xr+t,y0,0]);L([xr-t,y1,0],[xr+t,y1,0]);L([hw+.04,y0,0],[xr+t,y0,0]);L([nr+.04,y1,0],[xr+t,y1,0]);
+   L([-hw,yb,0],[hw,yb,0]);L([-hw,yb-t,0],[-hw,yb+t,0]);L([hw,yb-t,0],[hw,yb+t,0]);
+   L([-nr,yt,0],[nr,yt,0]);L([-nr,yt-t,0],[-nr,yt+t,0]);L([nr,yt-t,0],[nr,yt+t,0]);
+   const dg=new T.BufferGeometry();dg.setAttribute('position',new T.Float32BufferAttribute(v,3));dimG=new T.LineSegments(dg,dM);dimG.renderOrder=5;sc.add(dimG);
+   anchors=[[xr+.16,(y0+y1)/2,0],[0,yb-.13,0],[0,yt+.13,0]].map(a=>new T.Vector3(...a))}).catch(()=>{$('ero').innerHTML='<b>Modelo 3D</b><br>no se pudo cargar'});
+  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(est);
+  const loop=()=>{requestAnimationFrame(loop);if(!vis||document.body.classList.contains('pf'))return;
+   if(!ed&&!RM)eY+=ev;pivot.rotation.set(eX*.5,eY,0,'YXZ');for(let i=0;i<3;i++)mix[i]+=((i===em)-mix[i])*.08;
+   if(solid){sM.opacity=Math.max(mix[2],mix[1]*.14);solid.visible=sM.opacity>.01;sM.depthWrite=mix[2]>.6;solid.castShadow=mix[2]>.3;lM.opacity=mix[1];edges.visible=mix[1]>.01;pM.opacity=mix[0]*.95;pts.visible=mix[0]>.01;
+    const dop=.35+.65*mix[1];dM.opacity=dop;const r=est.getBoundingClientRect();anchors.forEach((a,i)=>{const p=a.clone().project(cam);dims[i].style.left=((p.x+1)/2*r.width)+'px';dims[i].style.top=((1-p.y)/2*r.height)+'px';dims[i].style.opacity=dop})}
+   rd.render(sc,cam)};loop()};
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){start();o.disconnect()}},{rootMargin:'300px'}).observe(est);
+ $('equote').addEventListener('click',()=>{const r=$('sv5');if(r){r.checked=true;r.dispatchEvent(new Event('input',{bubbles:true}))}});
+})();
 /* ---------- printer animation ---------- */
 const CR=[['Material',3.15,'#F04E23'],['Diseño y postproceso',4.0,'#E2CC9C'],['Ganancia',2.86,'#9CB36A']],CT=CR.reduce((s,r)=>s+r[1],0);
 const fmt=v=>'US$ '+v.toFixed(2).replace('.',',');
