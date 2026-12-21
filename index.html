@@ -286,12 +286,12 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
 .ct{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
 .ct span{font-size:14px;color:#fff}
 .ct b{font:700 24px var(--disp);color:var(--sa);font-variant-numeric:tabular-nums}
-.crows{display:grid;gap:5px}
-.cr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.6em;gap:8px;align-items:center}
-.cr i{height:6px;border-radius:6px;background:rgba(246,244,241,.12);overflow:hidden}
-.cr i em{display:block;height:100%;border-radius:6px;background:var(--or)}
-.cr b{text-align:right;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
-.cost small{display:block;margin-top:8px;font-size:12px;color:#a9a294}
+.cbar{display:flex;height:10px;border-radius:10px;background:rgba(246,244,241,.1);overflow:hidden}
+.cbar i{display:block;height:100%;transition:width .2s}
+.cleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.cleg span{display:inline-flex;align-items:center;gap:6px}
+.cleg i{width:9px;height:9px;border-radius:50%}
+
 @media(max-width:860px){#calculadora .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="calculadora" class="band">
@@ -308,7 +308,7 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
    </ul>
    <a class="btn b-wt mag" href="https://ritualdesign3d.github.io/CALCULADORA-DE-PRECIOS-IMPRESION-3D/" target="_blank" rel="noopener">Entrar a la plataforma →</a>
   </div>
-  <div class="printer" aria-hidden="true"><canvas id="pcv"></canvas><div class="price">Capa <span id="lay">0</span><b id="pct">0%</b></div><div class="cost"><div class="ct"><span>Costo del trabajo</span><b id="ctot">US$ 0,00</b></div><div class="crows" id="crows"></div><small>Ejemplo: 120 g de PETG-GF, 6 h de impresión</small></div></div>
+  <div class="printer" aria-hidden="true"><canvas id="pcv"></canvas><div class="price">Capa <span id="lay">0</span><b id="pct">0%</b></div><div class="cost"><div class="ct"><span>Costo del trabajo</span><b id="ctot">US$ 0,00</b></div><div class="cbar" id="cbar"></div><div class="cleg" id="cleg"></div></div></div>
  </div>
 </section>
 
@@ -612,7 +612,7 @@ let gi=0,gcol=0,g3=null,gReady=false;
 $('gcol').innerHTML=PCOL.map((c,i)=>`<button id="gc${i}" aria-label="${c[0]}" title="${c[0]}" style="background:${c[1]}" class="${i?'':'on'}"></button>`).join('');
 $('gth').innerHTML=projects.map((p,i)=>`<button role="tab" id="gt${i}">${p.n}</button>`).join('');
 const gInfo=i=>{const P=projects[i],box=$('ginfo');box.classList.add('out');setTimeout(()=>{$('gcount').textContent=`Proyecto ${i+1} de ${projects.length}`;$('gcat').textContent=P.c;$('gname').textContent=P.n;$('gdesc').textContent=P.d;$('gspec').innerHTML=P.s.map(s=>`<li><span>${s[0]}</span>${s[1]}</li>`).join('');box.classList.remove('out')},RM?0:220);
- [...$('gth').children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i);if(j===i)b.scrollIntoView({block:'nearest',inline:'nearest'})})};
+ [...$('gth').children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i);if(j===i){const g=$('gth');g.scrollTo({left:b.offsetLeft-g.offsetLeft-16,behavior:RM?'auto':'smooth'})}})};
 const gGo=i=>{gi=(i+projects.length)%projects.length;gInfo(gi);if(g3)g3.show(gi)};
 $('gprev').onclick=()=>gGo(gi-1);$('gnext').onclick=()=>gGo(gi+1);
 [...$('gth').children].forEach((b,i)=>b.onclick=()=>gGo(i));
@@ -675,10 +675,18 @@ const links=[...document.querySelectorAll('nav .links a')];
 const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const onScroll=()=>{const h=document.documentElement,y=h.scrollTop;$('bar').style.width=(y/(h.scrollHeight-h.clientHeight)*100)+'%';
  if(!RM)$('ghost').style.transform=`translateX(${-y*.25}px)`;
- let k=-1;secs.forEach((s,i)=>{if(s&&s.offsetParent&&s.getBoundingClientRect().top<140)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k||(PF&&a.hash==='#portafolio')))};
+ let k=-1;secs.forEach((s,i)=>{if(s&&s.offsetParent&&s.getBoundingClientRect().top<navH()+40)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k||(PF&&a.hash==='#portafolio')))};
 let PF=false;
+const navH=()=>document.querySelector('nav').getBoundingClientRect().height;
+const goTo=(id,smooth)=>{const el=document.getElementById(id);if(!el)return;const y=el.getBoundingClientRect().top+scrollY-navH()+1;window.scrollTo({top:Math.max(0,y),behavior:smooth&&!RM?'smooth':'instant'})};
 const route=()=>{const h=location.hash.slice(1);const pf=h==='portafolio';if(pf)initG();if(pf!==PF){PF=pf;document.body.classList.toggle('pf',pf);window.scrollTo({top:0,behavior:'instant'})}
- if(!pf&&h){const el=document.getElementById(h);if(el)setTimeout(()=>el.scrollIntoView({behavior:'instant'}),30)}onScroll()};
+ if(!pf&&h)requestAnimationFrame(()=>requestAnimationFrame(()=>goTo(h,false)));onScroll()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id)return;
+ if(id==='portafolio'){if(PF){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}return}
+ if(!document.getElementById(id))return;e.preventDefault();
+ if(PF){PF=false;document.body.classList.remove('pf');requestAnimationFrame(()=>requestAnimationFrame(()=>goTo(id,false)))}else goTo(id,true);
+ try{history.replaceState(null,'','#'+id)}catch(_){}onScroll()});
+const syncPad=()=>document.documentElement.style.scrollPaddingTop=navH()+'px';syncPad();addEventListener('resize',syncPad);
 addEventListener('hashchange',route);
 addEventListener('scroll',onScroll,{passive:true});route();
 if(!RM&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
@@ -720,16 +728,17 @@ if(!RM)setInterval(()=>{if(!picked&&document.visibilityState==='visible'){docume
   if(solid){solidM.opacity=mix[2];solid.visible=mix[2]>.01;solidM.depthWrite=mix[2]>.6;solid.castShadow=mix[2]>.3;edgeM.opacity=mix[1];edges.visible=mix[1]>.01;ptM.opacity=mix[0]*.95;pts.visible=mix[0]>.01}
   rd.render(sc,cam)};loop()})();
 /* ---------- printer animation ---------- */
-const CR=[['Material',3.0],['Fallos 5 %',.15],['Diseño y postproceso',4.0],['Ganancia 40 %',2.86],['IVA 15 %',1.50]];
+const CR=[['Material',3.15,'#F04E23'],['Diseño y postproceso',4.0,'#E2CC9C'],['Ganancia',2.86,'#9CB36A']],CT=CR.reduce((s,r)=>s+r[1],0);
 const fmt=v=>'US$ '+v.toFixed(2).replace('.',',');
-$('crows').innerHTML=CR.map((r,i)=>`<div class="cr"><span>${r[0]}</span><i><em id="cb${i}" style="width:0"></em></i><b id="cv${i}">${fmt(0)}</b></div>`).join('');
-const costUpd=p=>{let tot=0;CR.forEach((r,i)=>{const v=r[1]*p;tot+=v;$('cb'+i).style.width=(v/4.0*100)+'%';$('cv'+i).textContent=fmt(v)});$('ctot').textContent=fmt(tot)};
+$('cbar').innerHTML=CR.map((r,i)=>`<i id="cb${i}" style="width:0;background:${r[2]}"></i>`).join('');
+$('cleg').innerHTML=CR.map(r=>`<span><i style="background:${r[2]}"></i>${r[0]}</span>`).join('');
+const costUpd=p=>{CR.forEach((r,i)=>$('cb'+i).style.width=(r[1]*p/CT*100)+'%');$('ctot').textContent=fmt(CT*p)};
 const pc=$('pcv'),px=pc.getContext('2d');let pw=0,ph=0,layer=0;
 const psz=()=>{const r=pc.getBoundingClientRect();pw=r.width;ph=r.height;pc.width=pw*DPR;pc.height=ph*DPR};
 const prs=new ResizeObserver(psz);prs.observe(pc);
 let t0=0;
 const pdraw=ts=>{const t=RM?60:((ts-t0)/60)%90;px.setTransform(DPR,0,0,DPR,0,0);px.clearRect(0,0,pw,ph);
- const cEl=pc.parentNode.querySelector('.cost'),by=Math.min(ph*.46,(cEl?cEl.offsetTop:ph)-28),bx=pw*.2,bw=pw*.6,lh=by*.0062,nl=Math.floor(t);
+ const cEl=pc.parentNode.querySelector('.cost'),by=Math.min(ph*.64,(cEl?cEl.offsetTop:ph)-26),bx=pw*.2,bw=pw*.6,lh=by*.0062,nl=Math.floor(t);
  // bed
  px.fillStyle='#0A0D0F';px.fillRect(pw*.12,by,pw*.76,ph*.04);
  // layers forming a vase profile
