@@ -155,6 +155,12 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
 #envases li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;font-size:16px}
 #envases li::before{content:"";width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--or)}
 #envases li b{font-weight:600}
+.ecards{max-width:1240px;margin:clamp(32px,4vw,56px) auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ec{position:relative;border-radius:28px;padding:28px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.ec svg{position:absolute;top:24px;right:24px;width:64px;height:64px;opacity:.9}
+.ec h3{font-size:clamp(24px,2.2vw,30px);padding-right:70px}
+.ec p{margin:0;font-size:16px;opacity:.92}
+@media(max-width:860px){.ecards{grid-template-columns:minmax(0,1fr)}.ec{min-height:0;padding-top:100px}}
 .mats4{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .mats4 span{padding:6px 12px;border-radius:999px;background:rgba(246,244,241,.08);font:600 14px var(--disp);color:var(--sa)}
 .estage{position:relative;aspect-ratio:1/1;max-height:680px;width:100%;touch-action:pan-y;cursor:grab}
@@ -169,12 +175,7 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
    <span class="eb">Envases plásticos y moldes de soplado</span>
    <h2>Del plano del envase al molde de soplado</h2>
    <p class="lede">Diseñamos envases y tapas plásticas listos para producción, y desarrollamos el molde de soplado que los fabrica, con documentación técnica completa y siguiendo estándares y normativas internacionales.</p>
-   <ul>
-    <li><span><b>Envases y tapas</b> con capacidad, cuello y peso definidos para el proceso.</span></li>
-    <li><span><b>Moldes de soplado</b> diseñados a partir del envase y de los requerimientos del cliente y de la máquina.</span></li>
-    <li><span><b>Planos mecánicos y documentación</b> para manufactura y para el cliente final.</span></li>
-   </ul>
-   <div class="mats4"><span>HDPE</span><span>PP</span><span>LDPE</span><span>PET</span></div>
+   <div class="mats4" style="margin-top:26px"><span>HDPE</span><span>PP</span><span>LDPE</span><span>PET</span></div>
    <p style="margin:30px 0 0"><a class="btn b-or mag" href="#contacto" id="equote">Cotizar un envase →</a></p>
   </div>
   <div class="stage estage" id="est" aria-label="Envase en 3D con cotas. Arrastra para girarlo y elige cómo verlo.">
@@ -188,6 +189,11 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
    </div>
   </div>
  </div>
+  <div class="ecards">
+   <article class="ec p1"><svg viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2"><path d="M36 8h16v8H36zM38 16v8c-8 4-12 10-12 18v32a6 6 0 0 0 6 6h24a6 6 0 0 0 6-6V42c0-8-4-14-12-18v-8"/><path d="M26 50h36M26 62h36"/></svg><h3>Envases y tapas</h3><p>Optimizados bajo criterios DFM: control de gramaje, capacidad a rebose y compatibilidad de rosca y cuello.</p></article>
+   <article class="ec p2"><svg viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="18" width="30" height="52" rx="3"/><rect x="48" y="18" width="30" height="52" rx="3"/><path d="M40 30c-6 2-8 8-8 14s2 12 8 14M48 30c6 2 8 8 8 14s-2 12-8 14"/></svg><h3>Moldes de soplado</h3><p>Parametrizados según la geometría del envase, las tasas de contracción y las especificaciones de la máquina.</p></article>
+   <article class="ec p3"><svg viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2"><rect x="16" y="10" width="56" height="68" rx="4"/><path d="M26 26h36M26 38h36M26 50h20M52 50l10 10M62 50 52 60"/></svg><h3>Planos y fichas técnicas</h3><p>Planos de manufactura y fichas técnicas con tolerancias dimensionales, listos para mecanizado y validación de calidad.</p></article>
+  </div>
 </section>
 
 <style>
