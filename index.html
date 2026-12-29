@@ -44,8 +44,7 @@ a{color:inherit}
 footer.band{--wmo:.04;--wmm:linear-gradient(90deg,transparent 25%,#000 100%)}
 @media(max-width:860px){#servicios::before,#ingenieria::before,#proceso::before,#contacto::before,#portafolio::before,footer.band::before{background-size:380px}}
 @media print{#servicios::before,#ingenieria::before,#proceso::before,#contacto::before,#portafolio::before,footer.band::before{display:none}}
-</style>
-</head>
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="lg-ic" viewBox="481 137 100 100"><path fill="var(--lga,#FF4500)" fill-rule="nonzero" d="M 499.5 197.882812 L 499.5 169.832031 C 499.5 161.75 506.078125 155.171875 514.164062 155.171875 L 520.230469 155.171875 L 520.230469 136.84375 L 514.164062 136.84375 C 495.945312 136.84375 481.171875 151.613281 481.171875 169.832031 L 481.171875 197.882812 Z M 499.5 197.882812"/><path fill="currentColor" fill-rule="nonzero" d="M 542.210938 197.882812 L 520.21875 197.882812 L 520.21875 175.886719 L 542.210938 175.886719 Z M 542.210938 197.882812"/><path fill="currentColor" fill-rule="nonzero" d="M 548.265625 136.84375 L 529.34375 136.84375 L 529.34375 155.171875 L 548.265625 155.171875 C 556.351562 155.171875 562.929688 161.75 562.929688 169.832031 L 562.929688 203.933594 C 562.929688 212.019531 556.351562 218.597656 548.265625 218.597656 L 499.503906 218.597656 L 499.503906 206.996094 L 481.175781 206.996094 L 481.175781 236.925781 L 548.265625 236.925781 C 566.484375 236.925781 581.253906 222.15625 581.253906 203.933594 L 581.253906 169.832031 C 581.253906 151.613281 566.484375 136.84375 548.265625 136.84375"/></symbol>
@@ -111,7 +110,7 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
 @media(max-width:860px){.modes button{padding:0 10px;font-size:13px}#inicio .in{grid-template-columns:minmax(0,1fr);min-height:0}.stage{max-width:560px;margin:0 auto}}
 </style>
 <header id="inicio" class="band">
- <div class="ghost" id="ghost" aria-hidden="true">ritual.</div>
+ 
  <div class="in">
   <div>
    <span class="tag"><i></i>Diseño industrial · Quito, Ecuador</span>
@@ -172,7 +171,7 @@ nav .btn{flex:none;min-height:42px;padding:0 18px}
 </section>
 
 <style>
-#envases{background:radial-gradient(80% 70% at 75% 40%,#4F5940 0%,var(--k2) 65%)}
+#envases{background:var(--k);border-top:1px solid rgba(244,238,226,.08)}
 #envases .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center}
 #envases .eb{display:inline-flex;font:600 14px var(--disp);color:var(--ol2);margin-bottom:14px}
 #envases ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:10px}
@@ -711,12 +710,12 @@ function initG(){if(gReady||!window.THREE)return;gReady=true;const T=THREE,cv=$(
  const size=()=>{const r=st.getBoundingClientRect();rd.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()};new ResizeObserver(size).observe(st);size();
  const show=i=>{want=i;$('gload').textContent='Cargando modelo 3D…';$('gload').style.opacity=1;load(projects[i].f).then(g=>{if(want!==i)return;$('gload').style.opacity=0;
    const m=new T.Mesh(g,mat);m.castShadow=true;const bb=g.boundingBox;ctl.target.set(0,bb.max.y/2,0);g.computeBoundingSphere();const rr=g.boundingSphere.radius,dd=rr/Math.sin(T.MathUtils.degToRad(cam.fov/2))*(cam.aspect<1?1.3:1.12),dir=cam.position.clone().sub(ctl.target).normalize();cam.position.copy(ctl.target).addScaledVector(dir,dd);ctl.minDistance=dd*.5;ctl.maxDistance=dd*2;
-   const old=cur;cur=m;m.position.x=old?3.2:0;hold.add(m);anim={old,t:0}}).catch(()=>{delete cache[projects[i].f];if(want===i)$('gload').textContent='No se pudo cargar el modelo. Revisa que los archivos .txt estén junto a index.html.'})};
+   if(anim&&anim.old)hold.remove(anim.old);[...hold.children].forEach(c=>{if(c!==cur)hold.remove(c)});const old=cur;cur=m;m.position.x=old?3.2:0;hold.add(m);anim={old,t:0}}).catch(()=>{delete cache[projects[i].f];if(want===i)$('gload').textContent='No se pudo cargar el modelo. Revisa que los archivos .txt estén junto a index.html.'})};
  mat.color.set(PCOL[gcol][1]).convertSRGBToLinear();g3={show,color:c=>mat.color.set(c).convertSRGBToLinear()};show(gi);
  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(st);
  const ease=t=>1-Math.pow(1-t,3);
  const loop=()=>{requestAnimationFrame(loop);if(!vis||!document.body.classList.contains('pf'))return;
-  if(anim){anim.t=Math.min(1,anim.t+(RM?1:.045));const e=ease(anim.t);cur.position.x=3.2*(1-e);if(anim.old)anim.old.position.x=-3.2*e;if(anim.t>=1){if(anim.old)hold.remove(anim.old);anim=null}}
+  if(anim){anim.t=Math.min(1,anim.t+(RM?1:.045));const e=ease(anim.t);cur.position.x=3.2*(1-e);if(anim.old)anim.old.position.x=-3.2*e;if(anim.t>=1){[...hold.children].forEach(c=>{if(c!==cur)hold.remove(c)});anim=null}}
   ctl.update();rd.render(sc,cam)};loop()}
 /* ---------- experience ---------- */
 const exp=[
@@ -748,7 +747,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.tr
 const links=[...document.querySelectorAll('nav .links a')];
 const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const onScroll=()=>{const h=document.documentElement,y=h.scrollTop;$('bar').style.width=(y/(h.scrollHeight-h.clientHeight)*100)+'%';
- if(!RM)$('ghost').style.transform=`translateX(${-y*.25}px)`;
+ 
  let k=-1;secs.forEach((s,i)=>{if(s&&s.offsetParent&&s.getBoundingClientRect().top<navH()+40)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k||(PF&&a.hash==='#portafolio')))};
 let PF=false;
 const navH=()=>document.querySelector('nav').getBoundingClientRect().height;
